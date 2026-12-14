@@ -1,3 +1,5 @@
+from tracemalloc import start
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -204,13 +206,14 @@ class Courseuler:
 
         # Draw each course
         for _, course in self.schedule_df.iterrows():
-
             start = time_to_decimal(course["Start"])
             end = time_to_decimal(course["End"])
-
             height = end - start
 
-            for day in course["Days"]:
+            # Ensure each course's meeting days are read correctly
+            for day in str(course["Days"]).strip():
+                if day not in day_positions:
+                    raise ValueError(f"Invalid weekday: {day}")
 
                 x = day_positions[day]
 
