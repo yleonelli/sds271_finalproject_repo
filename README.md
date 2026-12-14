@@ -1,4 +1,4 @@
-# sds271_finalproject_repo
+# SDS 271 Final Project: Courseuler!
 Ysabella Leonelli and Weina Lu's Final Project for Smith College's SDS271 class
 
 Our project helps Smith College students, especially students majoring in SDS, create saved schedules and check graduation progress.
@@ -16,3 +16,30 @@ In terms of creating saved schedules, our project can specifically:
 - Check total credits outside student's major (out of 64 minimum)
 - Check and display checklist for completed and missing major requirements for SDS
 - Check and display checklist for completed and missing general graduation requirements
+
+## Installation
+
+Clone the repository from GitHub:
+
+git clone https://github.com/YOUR-GITHUB-USERNAME/sds271_finalproject_repo.git
+
+Navigate into the project directory:
+
+cd sds271_finalproject_repo
+
+Install the required dependencies:
+
+pip install -r requirements.txt
+
+## Dependencies
+
+Courseuler requires the following Python libraries:
+
+pandas
+numpy
+matplotlib
+
+These dependencies can be installed together using the requirements.txt file.
+
+
+After doing the steps above, you can open the Jupyter Notebook titled "Courseuler_Example" and now be able to create your own schedule and graduation report!
