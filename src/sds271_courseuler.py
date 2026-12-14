@@ -8,9 +8,19 @@ from datetime import datetime
 # Class for creating a saved schedule
 
 class Courseuler:
-
+    """
+    Creating a saved schedule where user can add courses, remove courses, show schedule as a dataframe, and show schedule as a weekly calendar."
+    """
     def __init__(self, name):
-        """Creates a named schedule with an empty DataFrame."""
+        """
+        Allows user to name their schedule, creates empty dataframe with labeled columns
+            ---
+        Parameter
+            name: str
+                Name of user's schedule
+            ---
+        Returns: None
+        """
 
         assert type(name) is str, "Error: name should be a string"
 
@@ -25,21 +35,37 @@ class Courseuler:
                    course_name, course_day, course_start,
                    course_end, location, credit_number=4):
         """
-        Adds a course if it is not already in the schedule
-        and does not overlap with an existing course.
-
-        Parameters:
+        Adds a course to the schedule if the course is not already on there or if the course does not overlap in time with existing courses.
+            ---
+        Parameters
             department_abbreviation: str
+                Department of the course in abbreviation form, length of 3 letter
+                Ex: "SDS" for SDS271
             course_number: int
+                Course number, which is a 3 character integer
+                Ex: 271 for SDS271
             course_name: str
+                Name of the course
+                Ex: "Programming with Python" for SDS271
             course_day: str
+                Meeting days of the course (M for Monday, T for Tuesday, W for Wednesday, R for Thursday, F for Friday,
+                entered as uppercase characters with no spaces
+                Ex: "MW" for SDS271
             course_start: str
+                Time of the start of the course, entered as a string with a colon seperating the hour and minutes
+                Ex: "9:25" for SDS271
             course_end: str
+                Time of end of the course, entered as a string with a colon seperating the hour and minutes
+                Ex: "10:40" for SDS271
             location: str
+                Location  of course
+                Ex: "Bass 002" for SDS271
             credit_number: int
-
-        Returns:
-            schedule_df: DataFrame
+                Number of credits the course is, defaults as 4 credits
+            ---
+        Returns
+            schedule_df: df
+                Dataframe of the course schedule, with the new course added as the last row of the schedule
         """
 
         assert len(department_abbreviation) == 3 and type(department_abbreviation) is str
@@ -110,14 +136,17 @@ class Courseuler:
         return self.schedule_df
 
     def remove_course(self, course_code):
-        """
-        Removes a course from the schedule.
-
-        Parameters:
+        """ 
+        Removes a course from the schedule. If the course doesn't exist in the schedule, does not change schedule.
+            ---
+        Parameters
             course_code: str
-
-        Returns:
-            schedule_df: DataFrame
+                Course idenitifier code
+                Ex: "SDS210", "MTH211", "BIO314"
+            ---
+        Returns
+            schedule_df: df
+                Dataframe of the course schedule 
         """
 
         assert type(course_code) is str, "Error: course_code should be a string."
@@ -130,11 +159,15 @@ class Courseuler:
         return self.schedule_df
 
     def show_schedule(self):
-        """
-        Displays the existing schedule as a DataFrame.
-
-        Returns:
-            schedule_df: DataFrame
+        """ 
+        Shows the existing schedule as a dataframe
+            ---
+        Parameters
+            None
+            ---
+        Returns
+            schedule_df: df
+                Dataframe of the course schedule
         """
 
         return self.schedule_df
@@ -247,34 +280,3 @@ class Courseuler:
         plt.show()
 
         return fig, ax
-
-
-# Create a saved semester schedule
-saved_1 = Courseuler("Spring 2027")
-
-
-# Add courses
-saved_1.add_course(
-    "SDS", 271, "Programming Data Science with Python",
-    "MW", "09:25", "10:40", "Bass 002")
-
-saved_1.add_course(
-    "SDS", 290, "Multiple Regression",
-    "TR", "10:50", "12:05", "Bass 204")
-
-saved_1.add_course(
-    "NSC", 130, "Clinical Neuroscience",
-    "MWF", "8:00", "9:15", "Sabin-Reed 331")
-
-
-# View the saved courses
-saved_1.show_schedule()
-
-# Generate the visual calendar
-saved_1.schedule_calendar()
-
-# Save the calendar
-saved_1.schedule_calendar("Spring2027.png")
-
-# Remove a course
-saved_1.remove_course("BIO314")
