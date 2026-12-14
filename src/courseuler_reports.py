@@ -12,8 +12,7 @@ class Course:
         credits,
         majors=None,
         sds_requirement=None,
-        advisor_approved=False
-    ):
+        advisor_approved=False):
         """
         Information about a course.
             ---
@@ -85,18 +84,15 @@ class GraduationRequirements:
             "ECO 220",
             "GOV 203",
             "PSY 201",
-            "SOC 204"
-        ],
-        "SDS 291": ["SDS 291"]
-    }
+            "SOC 204"],
+        "SDS 291": ["SDS 291"]}
 
     # One programming depth course
     SDS_PROGRAMMING = [
         "SDS 270",
         "SDS 271",
         "CSC 210",
-        "CSC 294"
-    ]
+        "CSC 294"]
 
     # One statistics depth course
     SDS_STATISTICS = [
@@ -104,8 +100,7 @@ class GraduationRequirements:
         "SDS 293",
         "MTH 320",
         "SDS 320",
-        "SDS 390"
-    ]
+        "SDS 390"]
 
     # One data in context course
     SDS_DATA_CONTEXT = [
@@ -118,8 +113,7 @@ class GraduationRequirements:
         "SDS 236",
         "SDS 237",
         "SDS 238",
-        "SDS 239"
-    ]
+        "SDS 239"]
 
     # One application domain course
     # Requires approval from the SDS major advisor
@@ -135,8 +129,7 @@ class GraduationRequirements:
         writing_intensive_completed=None,
         residence_semesters=None,
         residence_credits=None,
-        junior_senior_residence_semesters=None
-    ):
+        junior_senior_residence_semesters=None):
         """
         Initializing a student.
             ---
@@ -177,8 +170,7 @@ class GraduationRequirements:
         self.residence_semesters = residence_semesters
         self.residence_credits = residence_credits
         self.junior_senior_residence_semesters = (
-            junior_senior_residence_semesters
-        )
+            junior_senior_residence_semesters)
 
     def add_course(self, course):
         """
@@ -203,8 +195,7 @@ class GraduationRequirements:
         for major in course.majors:
             if major not in self.majors:
                 raise ValueError(
-                    f"{major} is not one of the student's majors."
-                )
+                    f"{major} is not one of the student's majors.")
 
         self.courses.append(course)
 
@@ -246,8 +237,7 @@ class GraduationRequirements:
             Total number of credits
         """
         return sum(
-            course.credits for course in self.courses
-        )
+            course.credits for course in self.courses)
 
     def credits_inside_major(self, major):
         """
@@ -265,8 +255,7 @@ class GraduationRequirements:
         return sum(
             course.credits
             for course in self.courses
-            if major in course.majors
-        )
+            if major in course.majors)
 
     def credits_outside_major(self, major):
         """
@@ -283,8 +272,7 @@ class GraduationRequirements:
         return sum(
             course.credits
             for course in self.courses
-            if major not in course.majors
-        )
+            if major not in course.majors)
 
     # -----------------------------------------
     # CHECKING SDS MAJOR REQUIREMENTS
@@ -317,8 +305,7 @@ class GraduationRequirements:
             return [
                 c for c in self.courses
                 if c.code in codes
-                and c.sds_requirement == category
-            ]
+                and c.sds_requirement == category]
 
         # 1. Foundations
         for requirement, options in self.SDS_FOUNDATIONS.items():
@@ -333,8 +320,7 @@ class GraduationRequirements:
         # 2. Programming depth
         found = find_course(
             self.SDS_PROGRAMMING,
-            "programming"
-        )
+            "programming")
 
         if found:
             completed["Programming depth"] = found[0].code
@@ -344,8 +330,7 @@ class GraduationRequirements:
         # 3. Statistics depth
         found = find_course(
             self.SDS_STATISTICS,
-            "statistics"
-        )
+            "statistics")
 
         if found:
             completed["Statistics depth"] = found[0].code
@@ -355,8 +340,7 @@ class GraduationRequirements:
         # 4. Data in context
         found = find_course(
             self.SDS_DATA_CONTEXT,
-            "data_context"
-        )
+            "data_context")
 
         if found:
             completed["Data in context"] = found[0].code
@@ -367,21 +351,18 @@ class GraduationRequirements:
         found = [
             c for c in self.courses
             if c.sds_requirement == "application_domain"
-            and c.advisor_approved
-        ]
+            and c.advisor_approved]
 
         if found:
             completed["Application domain"] = found[0].code
         else:
             missing["Application domain"] = (
-                "Advisor-approved course required"
-            )
+                "Advisor-approved course required")
 
         # 6. Capstone
         found = find_course(
             self.SDS_CAPSTONE,
-            "capstone"
-        )
+            "capstone")
 
         if found:
             completed["Capstone"] = found[0].code
@@ -391,8 +372,7 @@ class GraduationRequirements:
         # 7. SDS 100 (additional requirement)
         sds100 = any(
             c.code == "SDS 100"
-            for c in self.courses
-        )
+            for c in self.courses)
 
         if not sds100:
             missing["SDS 100"] = ["SDS 100"]
@@ -406,26 +386,22 @@ class GraduationRequirements:
             "statistics",
             "data_context",
             "application_domain",
-            "capstone"
-        }
+            "capstone"}
 
         sds_courses = [
             c for c in self.courses
             if c.sds_requirement in required_categories
-            or c.sds_requirement == "elective"
-        ]
+            or c.sds_requirement == "elective"]
 
         # Count each course only once
         unique_sds_courses = {
-            c.code: c for c in sds_courses
-        }
+            c.code: c for c in sds_courses}
 
         course_count = len(unique_sds_courses)
 
         if course_count < 10:
             missing["SDS course total"] = (
-                f"{10 - course_count} more SDS course(s) needed"
-            )
+                f"{10 - course_count} more SDS course(s) needed")
 
         return {
             "completed": completed,
@@ -434,9 +410,7 @@ class GraduationRequirements:
             "sds100": sds100,
             "complete": (
                 len(missing) == 0
-                and course_count >= 10
-            )
-        }
+                and course_count >= 10)}
 
     # -----------------------------------------
     # CHECKING GENERAL GRADUATION REQUIREMENTS
@@ -466,50 +440,41 @@ class GraduationRequirements:
         for major in self.majors:
 
             results[
-                f"36 credits in {major}"
-            ] = (
-                self.credits_inside_major(major) >= 36
-            )
+                f"36 credits in {major}"] = (
+                self.credits_inside_major(major) >= 36)
 
             # 64-credit rule
             results[
-                f"64 credits outside {major}"
-            ] = (
-                self.credits_outside_major(major) >= 64
-            )
+                f"64 credits outside {major}"] = (
+                self.credits_outside_major(major) >= 64)
 
         # Minimum GPA
         if self.cumulative_gpa is not None:
 
             results["2.0 cumulative GPA"] = (
-                self.cumulative_gpa >= self.MIN_GPA
-            )
+                self.cumulative_gpa >= self.MIN_GPA)
 
         # Writing-intensive course
         if self.writing_intensive_completed is not None:
 
             results["Writing-intensive course"] = (
-                self.writing_intensive_completed
-            )
+                self.writing_intensive_completed)
 
         # Academic residence
         if self.residence_semesters is not None:
 
             results["4 semesters in residence"] = (
-                self.residence_semesters >= 4
-            )
+                self.residence_semesters >= 4)
 
         if self.residence_credits is not None:
 
             results["64 residence credits"] = (
-                self.residence_credits >= 64
-            )
+                self.residence_credits >= 64)
 
         if self.junior_senior_residence_semesters is not None:
 
             results["2 junior/senior residence semesters"] = (
-                self.junior_senior_residence_semesters >= 2
-            )
+                self.junior_senior_residence_semesters >= 2)
 
         return results
 
@@ -553,12 +518,10 @@ class GraduationRequirements:
             print(f"\n{major}:")
 
             print(
-                f"  Credits inside major: {inside}/36 minimum"
-            )
+                f"  Credits inside major: {inside}/36 minimum")
 
             print(
-                f"  Credits outside major: {outside}/64 minimum"
-            )
+                f"  Credits outside major: {outside}/64 minimum")
 
         # SDS requirements
         if "SDS" in self.majors:
@@ -569,31 +532,22 @@ class GraduationRequirements:
 
             print(
                 f"SDS courses completed: "
-                f"{sds['course_count']}/10"
-            )
+                f"{sds['course_count']}/10")
 
             print(
-                f"SDS 100 completed: {sds['sds100']}"
-            )
+                f"SDS 100 completed: {sds['sds100']}")
 
             print("\nCompleted requirements:")
 
             if sds["completed"]:
-
                 for requirement, course in sds["completed"].items():
-
                     print(f"  [X] {requirement}: {course}")
-
             print("\nOutstanding requirements:")
 
             if sds["missing"]:
-
                 for requirement, details in sds["missing"].items():
-
                     print(f"  [ ] {requirement}: {details}")
-
             else:
-
                 print("  All SDS requirements fulfilled!")
 
         # Additional graduation requirements
@@ -602,9 +556,7 @@ class GraduationRequirements:
         results = self.check_graduation_requirements()
 
         for requirement, satisfied in results.items():
-
             status = "[X]" if satisfied else "[ ]"
-
             print(f"{status} {requirement}")
 
         # Final assessment
@@ -615,118 +567,10 @@ class GraduationRequirements:
         all_sds = (
             self.check_sds_requirements()["complete"]
             if "SDS" in self.majors
-            else True
-        )
+            else True)
 
         if all_general and all_sds:
-
             print("All tracked graduation requirements satisfied!")
-
         else:
-
             print("Some graduation requirements are still outstanding.")
-
         print("=" * 55)
-
-
-# Initialize student
-student = GraduationRequirements(
-    student_name="Gillian",
-    majors=["SDS", "NSC"],
-    cumulative_gpa=3.78,
-    writing_intensive_completed=True,
-    residence_semesters=2,
-    residence_credits=33,
-    junior_senior_residence_semesters=0
-)
-
-# Add completed courses
-
-student.add_course(
-    Course(
-        "CSC 110",
-        "Introduction to Computer Science",
-        4,
-        majors=["SDS"],
-        sds_requirement="foundations"
-    )
-)
-
-student.add_course(
-    Course(
-        "SDS 100",
-        "Stats Lab",
-        1,
-        majors=["SDS"],
-        sds_requirement="foundations"
-    )
-)
-
-student.add_course(
-    Course(
-        "SDS 192",
-        "Introduction to Data Science",
-        4,
-        majors=["SDS"],
-        sds_requirement="foundations"
-    )
-)
-
-student.add_course(
-    Course(
-        "SDS 210",
-        "Intro to Stats",
-        4,
-        majors=["SDS"],
-        sds_requirement="foundations"
-    )
-)
-
-student.add_course(
-    Course(
-        "NSC 210",
-        "Fundamentals in Neuroscience",
-        4,
-        majors=["NSC"]
-    )
-)
-
-student.add_course(
-    Course(
-        "CHM 111",
-        "General Chemistry",
-        4,
-        majors=["NSC"]
-    )
-)
-
-student.add_course(
-    Course(
-        "WRT 118",
-        "The Art of the Steal",
-        4
-    )
-)
-
-student.add_course(
-    Course(
-        "REL 118",
-        "The Study of Buddhism",
-        4
-    )
-)
-
-student.add_course(
-    Course(
-        "SDS 271",
-        "Programming with Python",
-        4,
-        majors=["SDS"],
-        sds_requirement="programming"
-    )
-)
-
-
-
-# Generate report
-student.graduation_report()
